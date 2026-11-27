@@ -207,6 +207,9 @@ def html_to_text(html: str) -> str:
 def strip_notebook_outputs(nb: dict) -> dict:
     """Return a copy of a notebook without outputs, execution counts and cell metadata.
 
+    The result stays valid nbformat: code cells keep the required keys with
+    ``"outputs": []`` and ``"execution_count": null``; other cells have neither key.
+
     Parameters
     ----------
     nb : dict
@@ -219,8 +222,12 @@ def strip_notebook_outputs(nb: dict) -> dict:
     """
     nb = json.loads(json.dumps(nb))  # deep copy
     for cell in nb.get("cells", []):
-        cell.pop("outputs", None)
-        cell.pop("execution_count", None)
+        if cell.get("cell_type") == "code":
+            cell["outputs"] = []
+            cell["execution_count"] = None
+        else:
+            cell.pop("outputs", None)
+            cell.pop("execution_count", None)
         cell["metadata"] = {}
     nb.get("metadata", {}).pop("widgets", None)
     return nb

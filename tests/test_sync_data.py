@@ -19,13 +19,27 @@ def test_html_to_text_uses_main_content() -> None:
 
 
 def test_strip_notebook_outputs() -> None:
-    """Outputs, execution counts and cell metadata are removed; the input is unchanged."""
+    """Outputs, execution counts and cell metadata are cleared; the input is unchanged.
+
+    Code cells keep empty ``outputs`` and ``execution_count`` (required by nbformat),
+    markdown cells have neither key.
+    """
     nb = {
-        "cells": [{"cell_type": "code", "source": ["1+1"], "outputs": [{"x": 1}], "execution_count": 3, "metadata": {"a": 1}}],
+        "cells": [
+            {"cell_type": "code", "source": ["1+1"], "outputs": [{"x": 1}], "execution_count": 3, "metadata": {"a": 1}},
+            {"cell_type": "markdown", "source": ["# Title"], "metadata": {"b": 2}},
+        ],
         "metadata": {"widgets": {}, "kernelspec": {}},
     }
     stripped = sync_data.strip_notebook_outputs(nb)
-    assert stripped["cells"][0] == {"cell_type": "code", "source": ["1+1"], "metadata": {}}
+    assert stripped["cells"][0] == {
+        "cell_type": "code",
+        "source": ["1+1"],
+        "outputs": [],
+        "execution_count": None,
+        "metadata": {},
+    }
+    assert stripped["cells"][1] == {"cell_type": "markdown", "source": ["# Title"], "metadata": {}}
     assert "widgets" not in stripped["metadata"]
     assert "outputs" in nb["cells"][0]
 
