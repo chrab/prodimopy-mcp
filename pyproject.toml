@@ -51,7 +51,7 @@ pythonpath = ["scripts"]
 # The prodimopy git tag (or branch) from which scripts/sync_data.py generates the
 # documentation and notebook data. Raise it after each prodimopy release.
 [tool.prodimopy-mcp]
-prodimopy-ref = "v2.8.0"
+prodimopy-ref = "master"
 
 # ─── pixi (development environments) ─────────────────────────────────────────
 # pixi reads [project.dependencies]. Packages listed below are installed from
