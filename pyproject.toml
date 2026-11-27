@@ -17,7 +17,7 @@ classifiers = [
 dynamic = ["version"]
 
 dependencies = [
-  "prodimopy >= 2.8, < 3",
+  "prodimopy >= 2.9, < 3",
   "mcp[cli] >= 2.0",
 ]
 

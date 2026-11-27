@@ -9,7 +9,8 @@ The server provides these tools:
 | Tool | Purpose |
 |------|---------|
 | `list_read_functions`, `list_plot_functions` | List the read and plot functions of prodimopy |
-| `describe_function` | Signature and docstring of a prodimopy function or method |
+| `list_slab_functions` | List the slab model functions and classes of prodimopy (set up, run, read, fit, plot) |
+| `describe_function` | Signature and docstring of a prodimopy function, class or method |
 | `search_source` | Search the source code of the installed prodimopy |
 | `search_docs` | Search the prodimopy documentation |
 | `list_notebooks`, `search_notebooks`, `open_notebook` | Find example notebooks and copy one to a directory |

@@ -14,6 +14,7 @@ EXPECTED_TOOLS = {
     "ping",
     "list_read_functions",
     "list_plot_functions",
+    "list_slab_functions",
     "describe_function",
     "search_source",
     "search_docs",
