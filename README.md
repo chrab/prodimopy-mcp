@@ -54,6 +54,20 @@ In VS Code, add the server to `.vscode/mcp.json` in your project (see [MCP serve
 
 If you use the pixi environment of this repository, use `"command": "pixi"` and `"args": ["run", "--manifest-path", "/path/to/prodimopy-mcp", "prodimopy-mcp"]`.
 
+In [Claude Code](https://code.claude.com/docs/en/mcp), add the server with `claude mcp add`. For the same conda environment:
+
+```bash
+claude mcp add prodimopy -- conda run --no-capture-output -n prodimopy prodimopy-mcp
+```
+
+or for the pixi environment of this repository:
+
+```bash
+claude mcp add prodimopy -- pixi run --manifest-path /path/to/prodimopy-mcp prodimopy-mcp
+```
+
+By default the server is added only for you and the current project. With `--scope project`, Claude Code writes it to `.mcp.json` in your project, which you can commit to share it; with `--scope user`, it is available in all your projects.
+
 Then ask your agent something like "What plotting functionality does prodimopy provide?".
 
 ## Development
